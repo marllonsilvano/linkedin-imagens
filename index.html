@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marllon Silvano — Gestão Comercial para Escritórios de Advocacia</title>
+<meta name="description" content="Monto e treino operações comerciais para escritórios de advocacia. Mais contratos fechados, sem depender de mais leads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #121110;
+    --bg-alt: #171513;
+    --card: #1c1a18;
+    --border: #2d2a26;
+    --gold: #d9a35a;
+    --gold-soft: #e9c68c;
+    --cream: #f3ede3;
+    --muted: #a39d93;
+    --red: #e08a79;
+    --green: #e9c68c;
+    --max: 1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Poppins', system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--gold);
+    font-weight:700;
+    letter-spacing:.14em;
+    font-size:13px;
+    text-transform:uppercase;
+  }
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--gold);display:inline-block;}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(18,17,16,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;max-width:var(--max);margin:0 auto;
+  }
+  .logo{font-weight:800;letter-spacing:.04em;font-size:16px;}
+  .logo span{color:var(--gold);}
+  .nav-links{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--muted);}
+  .nav-links a:hover{color:var(--cream);}
+  .nav-cta{
+    border:1px solid var(--gold);color:var(--gold);
+    padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--gold);color:#121110;}
+  .nav-toggle{display:none;background:none;border:0;color:var(--cream);font-size:24px;cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:100px 0 90px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:-20% -10% auto -10%;height:480px;
+    background:radial-gradient(ellipse at top, rgba(217,163,90,.16), transparent 65%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+    position:relative;z-index:1;
+  }
+  .hero h1{
+    font-size:clamp(34px, 5vw, 56px);
+    line-height:1.08;
+    font-weight:800;
+    margin:22px 0 20px;
+    letter-spacing:-.01em;
+  }
+  .hero h1 em{color:var(--gold);font-style:normal;}
+  .hero p.lead{
+    font-size:18px;color:var(--muted);line-height:1.6;max-width:50ch;margin:0 0 34px;
+  }
+  .btn-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:15px 28px;border-radius:999px;font-weight:700;font-size:15px;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--gold);color:#17120a;}
+  .btn-primary:hover{opacity:.92;}
+  .btn-ghost{border:1px solid var(--border);color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--gold);}
+
+  .hero-art{display:flex;flex-direction:column;gap:20px;max-width:380px;margin-left:auto;}
+  .hero-art .card{
+    border-radius:18px;overflow:hidden;border:1px solid var(--border);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+    transform:rotate(2deg);
+    aspect-ratio:1/0.72;
+  }
+  .hero-art .card img{width:100%;height:100%;object-fit:cover;object-position:top;}
+  .hero-art .card2{
+    width:62%;align-self:flex-end;
+    border-radius:14px;overflow:hidden;border:1px solid var(--border);
+    box-shadow:0 20px 50px -15px rgba(0,0,0,.7);
+    transform:rotate(-5deg);
+  }
+
+  /* STATS */
+  .stats{
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    background:var(--bg-alt);
+  }
+  .stats-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    padding:48px 0;
+  }
+  .stat{
+    text-align:center;padding:12px 10px;border-right:1px solid var(--border);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{font-size:clamp(28px,4vw,42px);font-weight:900;color:var(--gold);line-height:1;}
+  .stat .label{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.4;}
+
+  section{padding:96px 0;}
+  .section-head{max-width:640px;margin:0 0 52px;}
+  .section-head h2{
+    font-size:clamp(26px,3.6vw,38px);font-weight:800;line-height:1.2;margin:18px 0 0;
+  }
+  .section-head p{color:var(--muted);font-size:16px;margin-top:14px;line-height:1.6;}
+
+  /* PROBLEMA */
+  .quotes{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .quote-card{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:30px 26px;
+  }
+  .quote-card .tag{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
+  .quote-card p{font-size:19px;font-weight:600;line-height:1.4;margin:16px 0 0;}
+  .quote-card p b{color:var(--gold);font-weight:800;}
+
+  /* COMPARISON */
+  .compare{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:var(--border);border:1px solid var(--border);border-radius:18px;overflow:hidden;
+  }
+  .compare-col{background:var(--bg-alt);padding:36px 32px;}
+  .compare-col h3{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:7px 16px;border-radius:999px;margin:0 0 24px;
+  }
+  .compare-col.bad h3{color:var(--red);background:rgba(224,138,121,.1);border:1px solid rgba(224,138,121,.3);}
+  .compare-col.good h3{color:var(--gold-soft);background:rgba(217,163,90,.1);border:1px solid rgba(217,163,90,.35);}
+  .compare-col ul{list-style:none;margin:0;padding:0;}
+  .compare-col li{
+    display:flex;align-items:flex-start;gap:12px;padding:12px 0;font-size:15.5px;
+    border-bottom:1px solid var(--border);
+  }
+  .compare-col li:last-child{border-bottom:none;}
+  .compare-col.bad li::before{content:"✕";color:var(--red);font-weight:700;flex:none;}
+  .compare-col.good li::before{content:"✓";color:var(--gold-soft);font-weight:700;flex:none;}
+
+  /* SERVICES */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .service-card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;padding:34px 28px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .service-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+  .service-card .num{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.08em;}
+  .service-card h3{font-size:21px;font-weight:700;margin:16px 0 12px;}
+  .service-card p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;}
+
+  /* RESULTS / CASES */
+  .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .case-card{
+    background:var(--bg-alt);border:1px solid var(--border);border-radius:18px;
+    padding:34px 30px;display:flex;flex-direction:column;gap:6px;
+  }
+  .case-card .client{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;}
+  .case-card .big{font-size:clamp(36px,5vw,52px);font-weight:900;margin:10px 0 2px;line-height:1;}
+  .case-card .desc{color:var(--muted);font-size:15px;}
+
+  .gallery{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:56px;
+  }
+  .gallery img{
+    border-radius:10px;border:1px solid var(--border);aspect-ratio:1/1;object-fit:cover;
+    transition:transform .2s ease;
+  }
+  .gallery a:hover img{transform:scale(1.04);}
+
+  /* CTA */
+  .cta{
+    text-align:center;background:linear-gradient(180deg, var(--bg-alt), var(--bg));
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  }
+  .cta h2{font-size:clamp(28px,4.4vw,44px);font-weight:800;max-width:720px;margin:20px auto 16px;line-height:1.2;}
+  .cta p{color:var(--muted);font-size:17px;max-width:520px;margin:0 auto 36px;}
+  .cta .btn-row{justify-content:center;}
+
+  footer{padding:48px 0;}
+  .footer-grid{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+    border-top:1px solid var(--border);padding-top:32px;
+  }
+  .footer-left{font-size:13px;color:var(--muted);}
+  .footer-links{display:flex;gap:24px;font-size:14px;font-weight:500;}
+  .footer-links a:hover{color:var(--gold);}
+
+  @media (max-width: 860px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{order:-1;max-width:360px;margin:0 auto 20px;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);row-gap:28px;}
+    .stat:nth-child(2n){border-right:none;}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--border);padding-bottom:28px;}
+    .quotes{grid-template-columns:1fr;}
+    .compare{grid-template-columns:1fr;}
+    .services{grid-template-columns:1fr;}
+    .cases{grid-template-columns:1fr;}
+    .gallery{grid-template-columns:repeat(3,1fr);}
+    section{padding:64px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">MARLLON <span>SILVANO</span></div>
+    <div class="nav-links">
+      <a href="#problema">O problema</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a class="nav-cta" href="https://www.linkedin.com/in/marllonhr" target="_blank" rel="noopener">Falar comigo</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Gestão comercial para escritórios de advocacia</span>
+      <h1>Seu escritório não precisa de <em>mais leads</em>. Precisa de <em>processo</em>.</h1>
+      <p class="lead">Monto, organizo e treino operações comerciais para escritórios de advocacia transformarem leads em contratos — com script, follow-up e indicadores, não no improviso.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#contato">Quero diagnosticar meu comercial</a>
+        <a class="btn btn-ghost" href="#resultados">Ver resultados</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="card"><img src="img-01.png" alt="R$100M+ em contratos gerados para escritórios de advocacia"></div>
+      <div class="card2"><img src="img-09.png" alt="Advocacia de alto valor não é sobre volume, é sobre processo"></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><div class="num">R$100M+</div><div class="label">em contratos gerados para escritórios de advocacia</div></div>
+    <div class="stat"><div class="num">1.674</div><div class="label">contratos em 30 dias, com 22 vendedores ao mesmo tempo</div></div>
+    <div class="stat"><div class="num">488</div><div class="label">contratos fechados em um único mês</div></div>
+    <div class="stat"><div class="num">25+</div><div class="label">operações comerciais montadas do zero</div></div>
+  </div>
+</div>
+
+<section id="problema">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Diagnóstico</span>
+      <h2>A maioria dos escritórios vende no improviso.</h2>
+      <p>Mais verba de anúncio não resolve um comercial quebrado. O que muda o resultado não é a captação, é a operação por trás dela.</p>
+    </div>
+    <div class="quotes">
+      <div class="quote-card">
+        <span class="tag">Follow-up</span>
+        <p>O lead raramente morre na captação. Morre no <b>follow-up</b>.</p>
+      </div>
+      <div class="quote-card">
+        <span class="tag">Diagnóstico</span>
+        <p>Seu problema raramente é marketing. É <b>comercial</b>.</p>
+      </div>
+      <div class="quote-card">
+        <span class="tag">Operação</span>
+        <p>Vender no escritório não é sorte. É <b>operação</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">O mesmo lead, dois escritórios</span>
+      <h2>O que muda não é a captação. É a operação.</h2>
+    </div>
+    <div class="compare">
+      <div class="compare-col bad">
+        <h3>Sem processo</h3>
+        <ul>
+          <li>Responde o lead em horas</li>
+          <li>Não faz follow-up</li>
+          <li>Vende sem script</li>
+          <li>Culpa o marketing</li>
+          <li>Fecha 1 a cada 10</li>
+        </ul>
+      </div>
+      <div class="compare-col good">
+        <h3>Com processo</h3>
+        <ul>
+          <li>Responde em minutos</li>
+          <li>Follow-up até fechar</li>
+          <li>Script por tese jurídica</li>
+          <li>Mede cada etapa</li>
+          <li>Fecha 4 a cada 10</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Como eu ajudo</span>
+      <h2>Três frentes para seu comercial sair do improviso.</h2>
+    </div>
+    <div class="services">
+      <div class="service-card">
+        <span class="num">01</span>
+        <h3>Diagnóstico comercial</h3>
+        <p>Mapeio os 6 números que todo comercial precisa saber: leads, reuniões, contratos, custo por lead, tempo de resposta e onde está o maior gargalo do funil.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">02</span>
+        <h3>Montagem de operação</h3>
+        <p>Construo o processo do zero: script por tese jurídica, rotina de follow-up, CRM e metas claras — para o comercial rodar sem depender do dono na linha de frente.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">03</span>
+        <h3>Treinamento de time</h3>
+        <p>Formo advogados e consultores para vender com consistência, não no talento individual — mesmo resultado todo mês, com qualquer vendedor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resultados">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Na prática</span>
+      <h2>Resultado em escritórios reais.</h2>
+    </div>
+    <div class="cases">
+      <div class="case-card">
+        <span class="client">Laquila Advogados</span>
+        <span class="big">1.674</span>
+        <span class="desc">contratos fechados em 30 dias, com 22 vendedores operando ao mesmo tempo, com processo padronizado.</span>
+      </div>
+      <div class="case-card">
+        <span class="client">Nespolo Advogados</span>
+        <span class="big">488</span>
+        <span class="desc">contratos fechados em um único mês — recorde da operação depois da reestruturação comercial.</span>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <a href="img-01.png" target="_blank"><img src="img-01.png" alt="Prova de resultado"></a>
+      <a href="img-03.png" target="_blank"><img src="img-03.png" alt="Operações comerciais montadas do zero"></a>
+      <a href="img-05.png" target="_blank"><img src="img-05.png" alt="Follow-up"></a>
+      <a href="img-07.png" target="_blank"><img src="img-07.png" alt="Diagnóstico"></a>
+      <a href="vs-02.png" target="_blank"><img src="vs-02.png" alt="Comercial quebrado ou saudável"></a>
+      <a href="comic-6-numeros.jpg" target="_blank"><img src="comic-6-numeros.jpg" alt="6 números que você precisa saber do seu comercial"></a>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <div class="wrap">
+    <span class="eyebrow">Próximo passo</span>
+    <h2>Sobrevive uma semana sem você na linha de frente?</h2>
+    <p>Se a resposta for não, seu comercial depende de gente, não de processo. Vamos conversar sobre como mudar isso.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/marllonhr" target="_blank" rel="noopener">Falar no LinkedIn</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/marllon.silvano" target="_blank" rel="noopener">Seguir no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-left">© <span id="year"></span> Marllon Silvano — Gestão comercial para escritórios de advocacia.</div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/marllonhr" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/marllon.silvano" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://marllonsilvano.com" target="_blank" rel="noopener">marllonsilvano.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
